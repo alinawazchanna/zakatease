@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZakatEase — Giving</title>
+<meta name="description" content="Give your zakat to the eight categories named in the Quran (9:60), with Pi payments on Testnet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f6b4a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="mark">Z</div><div><h1>ZakatEase</h1><small>Zakat calculator, prayer times &amp; giving — on Pi</small></div></div>
+  <div class="authrow"><span class="who" id="pi-who">Loading…</span><button class="btn gold" id="pi-signin-btn" type="button">Sign in with Pi</button><button class="btn ghost" id="pi-signout-btn" type="button" style="display:none">Sign out</button></div>
+  <nav class="tabs">
+    <a href="index.html">Calculator</a><a href="prayer.html">Prayer Times</a><a href="giving.html">Giving</a><a href="about.html">How Zakat Works</a><a href="privacy.html">Privacy</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div id="pi-mode-banner" class="demo-banner">Loading Pi status…</div>
+
+  <h2>Giving</h2>
+  <p class="lede">Zakat goes only to the eight categories named in the Quran (9:60).
+  In v1, giving runs on <b>Pi Testnet in demo mode — no real Pi moves</b>.</p>
+
+  <p id="zakat-due-ref" class="card"></p>
+
+  <h3>The eight categories (asnaf)</h3>
+  <div class="asnaf">
+    <div class="item"><b>1. The poor (Fuqara)</b><span>Do not have enough for their basic needs — food, clothing, housing.</span></div>
+    <div class="item"><b>2. The needy (Masakin)</b><span>Have some income, but less than they need to live on.</span></div>
+    <div class="item"><b>3. Zakat administrators</b><span>Those appointed to collect, record and distribute zakat.</span></div>
+    <div class="item"><b>4. Those whose hearts are to be reconciled</b><span>New Muslims and those inclined towards Islam.</span></div>
+    <div class="item"><b>5. Freeing captives</b><span>Today: freeing people from debt bondage and trafficking.</span></div>
+    <div class="item"><b>6. Debtors (Gharimin)</b><span>People with lawful debts they cannot repay.</span></div>
+    <div class="item"><b>7. In the cause of Allah</b><span>Public welfare, education, health and dawah work.</span></div>
+    <div class="item"><b>8. The stranded traveller</b><span>Cut off from their resources while travelling.</span></div>
+  </div>
+
+  <h3>Give with Pi (Testnet demo)</h3>
+  <form id="give-form" class="card">
+    <label for="give-amount">Amount <span class="hint">(in Pi — Test-Pi in this demo)</span></label>
+    <input type="number" id="give-amount" min="0" step="0.0001" inputmode="decimal" placeholder="e.g. 10">
+    <label for="give-category">Category</label>
+    <select id="give-category">
+      <option>The poor (Fuqara)</option>
+      <option>The needy (Masakin)</option>
+      <option>Zakat administrators</option>
+      <option>Those whose hearts are to be reconciled</option>
+      <option>Freeing captives</option>
+      <option>Debtors (Gharimin)</option>
+      <option>In the cause of Allah</option>
+      <option>The stranded traveller</option>
+    </select>
+    <button class="btn block" type="submit">Give with Pi</button>
+    <p class="note">In Pi Browser, after this app is registered in the Developer Portal, this opens the
+    real Pi payment sheet (sandbox/Testnet first). In a normal browser, or before registration,
+    you get a clearly-labelled demo receipt and no Pi moves.</p>
+  </form>
+  <div id="give-result" aria-live="polite"></div>
+
+  <h3>Where your zakat can go — pilot list</h3>
+  <p class="lede">Well-known charities, listed as <b>examples only</b>. ZakatEase has <b>no partnership</b>
+  with any of them. Always verify a charity yourself before giving. Real charity partnerships
+  are a later step.</p>
+  <div class="charity"><b>Edhi Foundation</b> <span class="tag">PILOT EXAMPLE</span><br>
+    <span class="note">Pakistan — welfare, shelters, ambulances, orphan care. edhi.org</span></div>
+  <div class="charity"><b>Al-Khidmat Foundation</b> <span class="tag">PILOT EXAMPLE</span><br>
+    <span class="note">Pakistan — orphan care, health, education, disaster relief. alkhidmat.org</span></div>
+  <div class="charity"><b>Islamic Relief Worldwide</b> <span class="tag">PILOT EXAMPLE</span><br>
+    <span class="note">Global — emergency aid, food, water, livelihoods. islamic-relief.org</span></div>
+  <div class="charity"><b>National Zakat Foundation (UK)</b> <span class="tag">PILOT EXAMPLE</span><br>
+    <span class="note">United Kingdom — local zakat distribution to the poor and needy. nzf.org.uk</span></div>
+
+  <footer>
+    ZakatEase v1 — built for the Pi Next hackathon (submissions close 5 Jan 2027). Demo build:
+    Testnet only, no real Pi moves. <a href="privacy.html">Privacy policy</a>
+  </footer>
+</div>
+<script src="js/app.js"></script>
+<script src="js/giving.js"></script>
+</body>
+</html>

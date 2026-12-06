@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZakatEase — Prayer Times</title>
+<meta name="description" content="Daily prayer times by city, with Hijri date and a next-prayer countdown. Powered by the free Aladhan API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f6b4a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="mark">Z</div><div><h1>ZakatEase</h1><small>Zakat calculator, prayer times &amp; giving — on Pi</small></div></div>
+  <div class="authrow"><span class="who" id="pi-who">Loading…</span><button class="btn gold" id="pi-signin-btn" type="button">Sign in with Pi</button><button class="btn ghost" id="pi-signout-btn" type="button" style="display:none">Sign out</button></div>
+  <nav class="tabs">
+    <a href="index.html">Calculator</a><a href="prayer.html">Prayer Times</a><a href="giving.html">Giving</a><a href="about.html">How Zakat Works</a><a href="privacy.html">Privacy</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div id="pi-mode-banner" class="demo-banner">Loading Pi status…</div>
+
+  <h2>Prayer Times</h2>
+  <p class="lede">Daily prayer times for your city, with the Hijri date and a live countdown to the next prayer.
+  Times come from the free Aladhan API — if it is unreachable, we say so instead of showing wrong times.
+  Times are the city's local times; the countdown assumes your device is in (or near) that timezone.</p>
+
+  <form id="pt-form" class="card">
+    <div class="row2">
+      <div>
+        <label for="pt-city">City</label>
+        <input type="text" id="pt-city" value="Karachi" autocomplete="off">
+      </div>
+      <div>
+        <label for="pt-country">Country</label>
+        <input type="text" id="pt-country" value="Pakistan" autocomplete="off">
+      </div>
+    </div>
+    <label for="pt-method">Calculation method</label>
+    <select id="pt-method">
+      <option value="1" selected>University of Islamic Sciences, Karachi</option>
+      <option value="2">ISNA (North America)</option>
+      <option value="3">Muslim World League</option>
+      <option value="4">Umm al-Qura University, Makkah</option>
+      <option value="5">Egyptian General Authority of Survey</option>
+      <option value="7">Institute of Geophysics, University of Tehran</option>
+      <option value="8">Gulf Region</option>
+      <option value="9">Kuwait</option>
+      <option value="10">Qatar</option>
+      <option value="11">Singapore</option>
+      <option value="12">Union of Islamic Organisations of France</option>
+      <option value="13">Diyanet (Turkey)</option>
+      <option value="14">Russia</option>
+      <option value="15">Moonsighting Committee Worldwide</option>
+    </select>
+    <button class="btn block" type="submit">Get prayer times</button>
+    <button class="btn ghost block" type="button" id="pt-locate">Use my location instead</button>
+  </form>
+
+  <div class="err" id="prayer-error" style="display:none"></div>
+  <div class="countdown" id="prayer-countdown">Loading times…</div>
+  <p class="note" id="prayer-meta"></p>
+  <div class="card" id="prayer-times"><p class="note">Loading prayer times…</p></div>
+
+  <footer>
+    ZakatEase v1 — built for the Pi Next hackathon (submissions close 5 Jan 2027). Demo build:
+    Testnet only, no real Pi moves. <a href="privacy.html">Privacy policy</a>
+  </footer>
+</div>
+<script src="js/app.js"></script>
+<script src="js/prayer.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZakatEase — How Zakat Works</title>
+<meta name="description" content="A simple guide to zakat: nisab, the lunar year, the 2.5% rate, and the eight categories of recipients.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f6b4a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="mark">Z</div><div><h1>ZakatEase</h1><small>Zakat calculator, prayer times &amp; giving — on Pi</small></div></div>
+  <div class="authrow"><span class="who" id="pi-who">Loading…</span><button class="btn gold" id="pi-signin-btn" type="button">Sign in with Pi</button><button class="btn ghost" id="pi-signout-btn" type="button" style="display:none">Sign out</button></div>
+  <nav class="tabs">
+    <a href="index.html">Calculator</a><a href="prayer.html">Prayer Times</a><a href="giving.html">Giving</a><a href="about.html">How Zakat Works</a><a href="privacy.html">Privacy</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div id="pi-mode-banner" class="demo-banner">Loading Pi status…</div>
+
+  <h2>How Zakat Works</h2>
+  <p class="lede">Zakat is one of the five pillars of Islam: an obligatory annual payment of 2.5% of
+  qualifying wealth, given to those entitled to it.</p>
+
+  <div class="card">
+    <h3>Who pays?</h3>
+    <p>Every adult Muslim who owns zakatable wealth at or above the <b>nisab</b> (minimum threshold)
+    for a full lunar year. Zakat is paid on wealth itself — cash, gold, silver, trade goods,
+    shares and similar assets — not on income, and not on what you need to live on (your home,
+    your car, your tools of trade).</p>
+
+    <h3>The nisab</h3>
+    <p>The nisab is <b>85 grams of pure gold</b> or <b>595 grams of pure silver</b>. The Prophet
+    (peace be upon him) set zakat at half a dinar on 20 gold dinars and five dirhams on 200 silver
+    dirhams, after a year has passed (Abu Dawud; al-Bukhari; Muslim). Because gold and silver
+    prices move, the nisab in money changes — always check the rate on your zakat due date.</p>
+    <p>Scholars differ on which metal sets the threshold for cash: the silver nisab is much lower,
+    so more people owe zakat under it. The UK's National Zakat Foundation recommends silver;
+    AMJA and zakat.org in the USA, Indonesia's BAZNAS and Malaysia's Federal Territory zakat
+    centre use gold. ZakatEase shows both values and lets you choose; its default is gold.</p>
+
+    <h3>The lunar year (hawl)</h3>
+    <p>Wealth must stay at or above nisab for one full <b>lunar year — about 354 days</b>. If it
+    drops below nisab during the year, the count restarts. Zakat is due once the year completes.</p>
+
+    <h3>The rate: 2.5%</h3>
+    <p>Zakat = (all zakatable assets − debts due now) × 2.5%. Dividing by 40 gives the same answer.
+    Example: $12,000 of net zakatable wealth → $300 zakat.</p>
+
+    <h3>Who receives it? The eight categories</h3>
+    <p>Allah names them in the Quran (9:60): the poor, the needy, those employed to collect zakat,
+    those whose hearts are to be reconciled, freeing captives, debtors, in the cause of Allah, and
+    the stranded traveller. See the <a href="giving.html">Giving page</a> for what each one means.</p>
+
+    <h3>A note of caution</h3>
+    <p>This app is a calculation aid, not a fatwa. If your wealth includes complex assets
+    (businesses, property, loans, pensions), or you are unsure which nisab to follow, ask a
+    qualified scholar or your local zakat body.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sources</h3>
+    <p class="note">
+    Quran 9:60 (the eight categories) · Hadith on 20 dinars / 200 dirhams (Abu Dawud, al-Bukhari, Muslim) ·
+    Al Jazeera, "How higher gold prices are affecting zakat calculations this Ramadan" (26 Feb 2026) ·
+    Islamweb, "Holdings subject to Zakat" · ZATCA, Guidelines on the Zakat Jurisprudence of Individuals ·
+    Halal Times, "Zakat and Inflation in 2026" · Gold/silver spot prices: thegoldrates.com, 6 Dec 2026.
+    Full links are in <b>pi-docs-notes.md</b> in the project folder.</p>
+  </div>
+
+  <footer>
+    ZakatEase v1 — built for the Pi Next hackathon (submissions close 5 Jan 2027). Demo build:
+    Testnet only, no real Pi moves. <a href="privacy.html">Privacy policy</a>
+  </footer>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

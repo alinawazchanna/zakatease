@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZakatEase — Zakat Calculator</title>
+<meta name="description" content="Calculate your zakat at 2.5% with live nisab values, prayer times and Pi giving. Built for the Pi Next hackathon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f6b4a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="mark">Z</div><div><h1>ZakatEase</h1><small>Zakat calculator, prayer times &amp; giving — on Pi</small></div></div>
+  <div class="authrow"><span class="who" id="pi-who">Loading…</span><button class="btn gold" id="pi-signin-btn" type="button">Sign in with Pi</button><button class="btn ghost" id="pi-signout-btn" type="button" style="display:none">Sign out</button></div>
+  <nav class="tabs">
+    <a href="index.html">Calculator</a><a href="prayer.html">Prayer Times</a><a href="giving.html">Giving</a><a href="about.html">How Zakat Works</a><a href="privacy.html">Privacy</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div id="pi-mode-banner" class="demo-banner">Loading Pi status…</div>
+
+  <h2>Zakat Calculator</h2>
+  <p class="lede">Add up your zakatable wealth, subtract what you owe, and see your zakat at 2.5%.
+  All amounts in US dollars (USD). Nothing you type leaves your device.</p>
+
+  <form id="calc-form" class="card">
+    <label for="in-cash">Cash in hand &amp; in the bank <span class="hint">(USD)</span></label>
+    <input type="number" id="in-cash" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 5000">
+
+    <div class="row2">
+      <div>
+        <label for="in-gold-grams">Gold you own <span class="hint">(grams)</span></label>
+        <input type="number" id="in-gold-grams" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 50">
+      </div>
+      <div>
+        <label for="in-gold-purity">Gold purity</label>
+        <select id="in-gold-purity">
+          <option value="24" selected>24k (pure)</option>
+          <option value="22">22k</option>
+          <option value="21">21k</option>
+          <option value="18">18k</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="in-gold-price">Gold price <span class="hint">(USD per gram)</span></label>
+        <input type="number" id="in-gold-price" min="0" step="0.01" inputmode="decimal" value="122.02">
+      </div>
+      <div>
+        <label for="in-silver-price">Silver price <span class="hint">(USD per gram)</span></label>
+        <input type="number" id="in-silver-price" min="0" step="0.01" inputmode="decimal" value="1.49">
+      </div>
+    </div>
+
+    <label for="in-silver-grams">Silver you own <span class="hint">(grams)</span></label>
+    <input type="number" id="in-silver-grams" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 100">
+
+    <label for="in-business">Business assets / trade stock <span class="hint">(current value, USD)</span></label>
+    <input type="number" id="in-business" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 2000">
+
+    <label for="in-other">Other zakatable assets <span class="hint">(shares, crypto at current value, USD)</span></label>
+    <input type="number" id="in-other" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0">
+
+    <label for="in-owed">Money owed to you <span class="hint">(that you expect to get back, USD)</span></label>
+    <input type="number" id="in-owed" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0">
+
+    <label for="in-debts">Debts due now <span class="hint">(borrowings, bills due immediately, USD — subtracted)</span></label>
+    <input type="number" id="in-debts" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 500">
+
+    <label>Nisab basis <span class="hint">(scholars differ — we show both values)</span></label>
+    <div class="checkline"><input type="radio" name="nisab-basis" id="basis-gold" value="gold" checked><label for="basis-gold" style="margin:0;font-weight:400">Gold nisab (85 g) — the most common standard</label></div>
+    <div class="checkline"><input type="radio" name="nisab-basis" id="basis-silver" value="silver"><label for="basis-silver" style="margin:0;font-weight:400">Silver nisab (595 g) — lower threshold, more people owe zakat under it</label></div>
+
+    <div class="checkline"><input type="checkbox" id="in-hawl"><label for="in-hawl" style="margin:0;font-weight:400">I have held wealth above nisab for one full <b>lunar year (hawl, ~354 days)</b></label></div>
+
+    <button class="btn block" type="submit">Calculate my zakat</button>
+    <p class="note">Gold $122.02/g · Silver $1.49/g — spot prices from thegoldrates.com, checked 6 Dec 2026 (02:24 UTC).
+    Prices move daily: edit them to today's rates, and re-check on your zakat due date.
+    The nisab is 85 g of gold or 595 g of silver; the rate is 2.5%.</p>
+  </form>
+
+  <div id="calc-result" aria-live="polite"></div>
+
+  <div class="card">
+    <h3>How it works</h3>
+    <p><b>1.</b> Add cash, gold, silver, business stock, other assets and money owed to you.
+    <b>2.</b> Subtract debts due now. <b>3.</b> Compare the result with the nisab.
+    <b>4.</b> If it is at or above nisab and a full lunar year has passed, zakat is 2.5% of it.</p>
+    <p><a href="about.html">Read the full guide to how zakat works →</a></p>
+  </div>
+
+  <footer>
+    ZakatEase v1 — built for the Pi Next hackathon (submissions close 5 Jan 2027). Demo build:
+    Testnet only, no real Pi moves. Zakat is a religious duty — confirm your calculation with a
+    qualified scholar. <a href="privacy.html">Privacy policy</a>
+  </footer>
+</div>
+<script src="js/app.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>

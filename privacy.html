@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZakatEase — Privacy Policy</title>
+<meta name="description" content="ZakatEase privacy policy: what the app collects (almost nothing) and why.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f6b4a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23c9a227'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="mark">Z</div><div><h1>ZakatEase</h1><small>Zakat calculator, prayer times &amp; giving — on Pi</small></div></div>
+  <div class="authrow"><span class="who" id="pi-who">Loading…</span><button class="btn gold" id="pi-signin-btn" type="button">Sign in with Pi</button><button class="btn ghost" id="pi-signout-btn" type="button" style="display:none">Sign out</button></div>
+  <nav class="tabs">
+    <a href="index.html">Calculator</a><a href="prayer.html">Prayer Times</a><a href="giving.html">Giving</a><a href="about.html">How Zakat Works</a><a href="privacy.html">Privacy</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div id="pi-mode-banner" class="demo-banner">Loading Pi status…</div>
+
+  <h2>Privacy Policy</h2>
+  <p class="lede">Last updated: 6 December 2026. ZakatEase is built to collect as little as possible.</p>
+
+  <div class="card">
+    <h3>1. What we collect</h3>
+    <p><b>Calculator inputs</b> (cash, gold, silver, assets, debts) are processed in your browser
+    and saved only in your browser's local storage, so the Giving page can show your result.
+    They are never sent to any server — ZakatEase v1 has no server at all.</p>
+    <p><b>Prayer times:</b> when you ask for times by city, the city and country names are sent
+    to the Aladhan API (api.aladhan.com) to fetch the times. No account or identifier is sent
+    with that request. If you use "my location", your coordinates are sent to the same API for
+    that one request only.</p>
+    <p><b>Pi sign-in:</b> if you sign in with Pi, the Pi SDK handles authentication. Your Pi
+    username is shown on screen; the access token is used only to start Pi payment flows and is
+    never sent to ZakatEase servers (there are none). In the live version, the token is verified
+    by our backend through Pi's Platform API — see the note below.</p>
+    <p><b>Demo sign-in:</b> in a normal browser, a demo display name is stored in your browser
+    session only.</p>
+
+    <h3>2. What we do NOT collect</h3>
+    <p>No email addresses, no phone numbers, no passwords, no payment details, no advertising
+    identifiers, no analytics trackers, no cookies. We do not sell or share any data, because we
+    do not receive any.</p>
+
+    <h3>3. Pi payments</h3>
+    <p>In v1, giving runs in demo mode on Testnet — no real Pi moves and no payment data is
+    processed. When live payments are enabled, payments are processed by Pi Network under Pi's
+    own terms; ZakatEase never sees your wallet keys or seed phrase. Never share your Pi wallet
+    passphrase with anyone, including us.</p>
+
+    <h3>4. Children's data</h3>
+    <p>ZakatEase is intended for adults. We do not knowingly collect data from children.</p>
+
+    <h3>5. Your control</h3>
+    <p>You can clear everything the app stored on your device at any time: clear your browser's
+    site data for this app (local storage + session storage). That removes your saved calculation,
+    cached prayer times and demo sign-in.</p>
+
+    <h3>6. Changes</h3>
+    <p>If this policy changes, the "Last updated" date above changes with it. Material changes
+    (for example, adding a backend for live payments) will be described here before they take effect.</p>
+
+    <h3>7. Contact</h3>
+    <p>ZakatEase is a hackathon project built for Pi Next. Contact details for the developer will
+    be added here when the app is registered in the Pi Developer Portal.</p>
+  </div>
+
+  <footer>
+    ZakatEase v1 — built for the Pi Next hackathon (submissions close 5 Jan 2027). Demo build:
+    Testnet only, no real Pi moves. <a href="index.html">Back to the calculator</a>
+  </footer>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
